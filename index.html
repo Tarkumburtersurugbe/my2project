@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VMI Dashboard</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:420px;
+    background:#1e293b;
+    border-radius:10px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+h2{
+    text-align:center;
+}
+
+.status{
+    margin:20px 0;
+    padding:12px;
+    border-radius:6px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.running{
+    background:#16a34a;
+}
+
+.stopped{
+    background:#dc2626;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    flex:1;
+    margin:5px;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.start{
+    background:#22c55e;
+    color:white;
+}
+
+.stop{
+    background:#ef4444;
+    color:white;
+}
+
+.restart{
+    background:#3b82f6;
+    color:white;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+.log{
+    margin-top:20px;
+    background:#020617;
+    padding:10px;
+    height:120px;
+    overflow-y:auto;
+    font-size:13px;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Virtual Machine Interface</h2>
+
+<div id="status" class="status stopped">VM Status: Stopped</div>
+
+<div class="buttons">
+<button class="start" onclick="startVM()">Start</button>
+<button class="stop" onclick="stopVM()">Stop</button>
+<button class="restart" onclick="restartVM()">Restart</button>
+</div>
+
+<div class="log" id="log"></div>
+
+</div>
+
+<script>
+
+let vmRunning = false
+const status = document.getElementById("status")
+const log = document.getElementById("log")
+
+function addLog(message){
+    const time = new Date().toLocaleTimeString()
+    log.innerHTML += `[${time}] ${message}<br>`
+    log.scrollTop = log.scrollHeight
+}
+
+function startVM(){
+    if(vmRunning){
+        addLog("VM already running")
+        return
+    }
+
+    status.textContent = "VM Status: Starting..."
+    addLog("Starting virtual machine...")
+
+    setTimeout(()=>{
+        vmRunning = true
+        status.textContent = "VM Status: Running"
+        status.className = "status running"
+        addLog("Virtual machine started successfully")
+    },1500)
+}
+
+function stopVM(){
+    if(!vmRunning){
+        addLog("VM already stopped")
+        return
+    }
+
+    status.textContent = "VM Status: Stopping..."
+    addLog("Stopping virtual machine...")
+
+    setTimeout(()=>{
+        vmRunning = false
+        status.textContent = "VM Status: Stopped"
+        status.className = "status stopped"
+        addLog("Virtual machine stopped")
+    },1500)
+}
+
+function restartVM(){
+    if(!vmRunning){
+        addLog("VM is not running. Cannot restart.")
+        return
+    }
+
+    addLog("Restarting virtual machine...")
+    status.textContent = "VM Status: Restarting..."
+
+    setTimeout(()=>{
+        addLog("VM shutting down...")
+    },1000)
+
+    setTimeout(()=>{
+        addLog("VM starting again...")
+    },2000)
+
+    setTimeout(()=>{
+        status.textContent = "VM Status: Running"
+        status.className = "status running"
+        addLog("VM restarted successfully")
+    },3000)
+}
+
+</script>
+
+</body>
+</html>
